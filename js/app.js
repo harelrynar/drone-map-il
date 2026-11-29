@@ -411,7 +411,7 @@
 
   function nearestCity(lat, lon) {
     let best = null, bd = 6000;
-    ((state.basemap && state.basemap.cities) || []).forEach(c => {
+    ((state.basemap && state.basemap.cities) || []).concat((CFG.features.psPlaces !== false && state.basemap && state.basemap.places) || []).forEach(c => {
       const d = Geo.distanceM(lat, lon, c.c[1], c.c[0]);
       if (d < bd) { bd = d; best = c; }
     });
@@ -1135,7 +1135,11 @@
   let cityIndex = null;
   function getCityIndex() {
     if (!cityIndex && state.basemap && state.basemap.cities)
-      cityIndex = state.basemap.cities.map(c => { const he = normQ(c.he), en = normQ(c.en); return { c, he, en, hl: loose(he), el: enSkel(en) }; });
+      // CBS localities + Palestinian localities (basemap `places`, GeoNames – see pipeline/ps_places_build.py)
+      cityIndex = state.basemap.cities.concat(CFG.features.psPlaces !== false ? state.basemap.places || [] : []).map(c => {
+        const he = normQ(c.he), en = normQ(c.en), al = (c.a || []).map(normQ).filter(Boolean);
+        return { c, he, en, hl: loose(he), el: enSkel(en), al, all: al.map(a => /[a-z]/.test(a) ? enSkel(a) : loose(a)) };
+      });
     return cityIndex || [];
   }
   function scoreName(n, q) {         // lower is better; -1 = no match
@@ -1155,6 +1159,7 @@
       qs.forEach((qq, i) => {
         const pen = i && alias ? 1 : 0;
         [scoreName(x.he, qq), scoreName(x.en, qq)].forEach(s => { if (s >= 0 && (best < 0 || s + pen < best)) best = s + pen; });
+        x.al.forEach(a => { const s = scoreName(a, qq); if (s >= 0 && s <= 2 && (best < 0 || s + 1 + pen < best)) best = s + 1 + pen; });   // other spellings: רמאלה, Jenin, Beit Jala
         if (best < 0 && qq.length >= 3) {
           const ql = loose(qq), qe = /[a-z]/.test(qq) ? enSkel(qq) : "";
           const hHit = /[\u05d0-\u05ea]/.test(qq) && ql.length >= 2 && x.hl.includes(ql), eHit = qe.length >= 3 && x.el.includes(qe);

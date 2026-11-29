@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.13.3",
+   "date": "2026-11-29",
+   "he": "החיפוש מוצא גם כ-390 יישובים פלסטיניים ביהודה ושומרון ובעזה ושכונות במזרח ירושלים (בית לחם, רמאללה, ג'נין, שכם, חברון, יריחו…), כולל כתיב חלופי ושמות באנגלית. מקור: GeoNames.",
+   "en": "Search now also finds ~390 Palestinian localities in the West Bank and Gaza and East Jerusalem neighbourhoods (Bethlehem, Ramallah, Jenin, Nablus, Hebron, Jericho…), with alternative spellings. Source: GeoNames."
+  },
+  {
    "version": "1.13.2",
    "date": "2026-11-26",
    "he": "נגיעה במפה כשחלון פתוח סוגרת אותו (כמו ✕). הנגיעה הבאה בוחרת נקודה. גרירה וזום לא סוגרים את החלון.",

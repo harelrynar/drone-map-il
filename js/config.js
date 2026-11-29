@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.13.2",
+  version: "1.13.3",
 
   map: {
     center: [31.45, 34.95],
@@ -35,6 +35,7 @@ window.APP_CONFIG = {
     updateBanner: true,
     watchPoints: true,       // נקודות מעקב והתראות על שינויים לידן
     places: true,            // 1.12: "המקומות שלי" – כפתור ★ במפה, שמות, מצב נוכחי ומה השתנה מאז הפעם הקודמת
+    psPlaces: true,          // 1.13.3: יישובים פלסטיניים (בית לחם, רמאללה, ג'נין…) בחיפוש וב"יישוב הקרוב" – GeoNames
     search: true,
     weather: true,           // לחצן "נתונים מטאורולוגיים" בחלון הנקודה (js/weather.js)
     terrain: true,           // 1.8: גובה קרקע ותקרה אמיתית (js/terrain.js)
@@ -128,7 +129,8 @@ window.APP_CONFIG = {
     extra: [
       { he: "גובה קרקע – Open-Meteo Elevation (Copernicus DEM)", url: "https://open-meteo.com/en/docs/elevation-api" },
       { he: "מכשולים, שטח בנוי וריכוזי קהל – © OpenStreetMap contributors (ODbL)", url: "https://www.openstreetmap.org/copyright" },
-      { he: "תנועה אווירית – ADS-B קהילתי: adsb.fi", url: "https://adsb.fi" }
+      { he: "תנועה אווירית – ADS-B קהילתי: adsb.fi", url: "https://adsb.fi" },
+      { he: "יישובים ביהודה ושומרון ובעזה (חיפוש) – GeoNames (CC BY 4.0)", url: "https://www.geonames.org/" }
     ]
   }
 };
