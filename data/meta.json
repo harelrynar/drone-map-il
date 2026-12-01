@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.14",
+   "date": "2026-12-01",
+   "he": "מדידת מרחק על המפה: כפתור הסרגל ליד מפה/תצ״א. נוגעים במפה כדי להוסיף נקודות, ורואים מרחק וכיוון לכל קטע, סה״כ, ושטח כשסוגרים צורה. אפשר לגרור נקודות, למדוד מהמיקום שלי ולעבור בין ק״מ למייל ימי.",
+   "en": "Distance measurement: the ruler button next to Map/Satellite. Tap the map to add points and see each leg's distance and bearing, the total, and the area of a closed shape. Drag points, measure from your location, switch between km and nautical miles."
+  },
+  {
    "version": "1.13.3",
    "date": "2026-11-29",
    "he": "החיפוש מוצא גם כ-390 יישובים פלסטיניים ביהודה ושומרון ובעזה ושכונות במזרח ירושלים (בית לחם, רמאללה, ג'נין, שכם, חברון, יריחו…), כולל כתיב חלופי ושמות באנגלית. מקור: GeoNames.",

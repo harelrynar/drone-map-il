@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.14-beta",
+  version: "1.14",
 
   map: {
     center: [31.45, 34.95],
