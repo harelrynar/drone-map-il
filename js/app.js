@@ -271,7 +271,7 @@
       } else {
         layer = L.geoJSON(f, Object.assign({ pane: "p_" + key, style: () => style }, key === "nature" ? { renderer: natureRenderer } : {}));
       }
-      layer.on("click", e => { L.DomEvent.stop(e); if (tapCloses()) return; openPoint(e.latlng.lat, e.latlng.lng, p.id); });
+      layer.on("click", e => { L.DomEvent.stop(e); if (tapCloses()) return; if (msTap(e.latlng)) return; openPoint(e.latlng.lat, e.latlng.lng, p.id); });
       if (layer.bindTooltip && !L.Browser.mobile) layer.bindTooltip(esc(L_(p.name)), { sticky: true, direction: "top", className: "ztip" });
       layer.addTo(zoneGroup);
       zoneLayers[p.id] = layer;
@@ -404,8 +404,11 @@
     terrain: !!(CFG.features.terrain && window.Terrain),
     osm: !!(CFG.features.osm && window.Osm),
     traffic: !!(CFG.features.traffic && window.Traffic),
-    whoCall: !!(CFG.features.whoCall && window.WhoCall)
+    whoCall: !!(CFG.features.whoCall && window.WhoCall),
+    measure: !!(CFG.features.measure && window.Measure)    // 1.14
   };
+  // 1.14 – בזמן מדידה נגיעה במפה/באזור/בנעץ מוסיפה נקודת מדידה במקום לפתוח בדיקת נקודה
+  const msTap = ll => X.measure && Measure.isActive() && Measure.tap(ll);
   const xo = () => ({ lang: state.lang, esc, L_, layers: CFG.layers, altM: state.altM });
   const samePt = (a, lat, lon) => !!(a && Math.abs(a[0] - lat) < 1e-6 && Math.abs(a[1] - lon) < 1e-6);
 
@@ -1018,7 +1021,7 @@
       zIndexOffset: 1100, title: T("myLocation")
     }).addTo(map)
       .bindTooltip(T("myLocation"), { direction: "top", offset: [0, -10], className: "ztip" })
-      .on("click", ev => { L.DomEvent.stopPropagation(ev); if (tapCloses()) return; openPoint(state.myPos[0], state.myPos[1]); });
+      .on("click", ev => { L.DomEvent.stopPropagation(ev); if (tapCloses()) return; if (msTap(L.latLng(state.myPos[0], state.myPos[1]))) return; openPoint(state.myPos[0], state.myPos[1]); });
   }
 
   /* ---------- what's new / banner ---------- */
@@ -1225,7 +1228,7 @@
   function drawWatch() {
     watchLayer.clearLayers();
     state.watch.forEach(w => L.marker([w.lat, w.lon], { icon: L.divIcon({ className: "watch", html: "★", iconSize: [20, 20] }), title: placeName(w) })
-      .on("click", ev => { L.DomEvent.stopPropagation(ev); if (tapCloses()) return; openPoint(w.lat, w.lon); }).addTo(watchLayer));
+      .on("click", ev => { L.DomEvent.stopPropagation(ev); if (tapCloses()) return; if (msTap(L.latLng(w.lat, w.lon))) return; openPoint(w.lat, w.lon); }).addTo(watchLayer));
   }
 
   /* ---------- toast ---------- */
@@ -1278,9 +1281,18 @@
   }
 
   /* ---------- events ---------- */
-  map.on("click", e => { if (tapCloses()) return; if (CFG.features.pointCheck) openPoint(e.latlng.lat, e.latlng.lng); });
+  map.on("click", e => { if (tapCloses()) return; if (msTap(e.latlng)) return; if (CFG.features.pointCheck) openPoint(e.latlng.lat, e.latlng.lng); });
   $("#btnLayers").onclick = openLayers;
   $("#btnFilters").onclick = openFilters;
+  /* 1.14 – מדידת מרחק (js/measure.js). הכפתור יושב ליד מפה/תצ"א */
+  if (X.measure) {
+    $("#baseTools").hidden = false;
+    Measure.init(map, {
+      t: T, lang: () => state.lang, myPos: () => state.myPos,
+      onStart: () => { if (!$("#sheet").hidden) closeSheet(); $("#brightPop").hidden = true; },
+      sheetOpen: () => !$("#sheet").hidden
+    });
+  }
   if (CFG.features.satellite && $("#btnBase")) {
     $("#baseTools").hidden = false;
     const pop = $("#brightPop"), bb = $("#btnBright");
@@ -1321,6 +1333,7 @@
     state.lang = state.lang === "he" ? "en" : "he"; store.set("lang", state.lang); applyLang();
     Track("language", { to: state.lang });
     if (X.traffic) Traffic.redraw();
+    if (X.measure) Measure.relabel();
     const k = sheetKind; if (k === "layers") openLayers(); else if (k === "filters") openFilters(); else if (k === "check") openCheck(); else if (k === "news") openNews(); else if (k === "about") openAbout(); else if (k === "info") openInfo(); else if (k === "traffic") openTraffic(); else if (k === "point" && state.lastPoint) { rerender = true; openPoint(...state.lastPoint); rerender = false; }
   };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) { closeSheet(); Track("sheet-close", { how: "esc" }); } });
