@@ -61,7 +61,7 @@ def parse_enr51():
 
 # ---------------------------------------------------------------- Hebrew annex B (pages 13-25)
 def parse_annex_b():
-    R_ = rows(PDF + "א-17.pdf", set(range(13, 26)))
+    R_ = rows(PDF + "א-17.pdf", set(range(13, 27)))
     zones, cur = {}, None
     state = {}
     def new(code, cells):
@@ -328,7 +328,7 @@ def half_disc(code):
     return {"type": "Polygon", "coordinates": [[[round(x, 6), round(y, 6)] for x, y in g.exterior.coords]]}
 
 def llu(desc):
-    R_ = rows(PDF + "א-17.pdf", {26, 27, 28, 29})
+    R_ = rows(PDF + "א-17.pdf", {27, 28, 29, 30})
     out = []
     for r in R_:
         c = r["cells"]
@@ -356,7 +356,7 @@ def llu(desc):
     return out
 
 def balloons():
-    R_ = rows(PDF + "א-17.pdf", {30})
+    R_ = rows(PDF + "א-17.pdf", {31})
     out = []
     for r in R_:
         c = r["cells"]

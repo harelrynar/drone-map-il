@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-11-09T10:00:06Z",
+ "checkedAt": "2026-12-02T03:28:44Z",
  "summary": {
   "official": 111,
-  "match": 102,
+  "match": 101,
   "minor": 1,
   "differs": 0,
-  "union": 6,
+  "union": 7,
   "missing": 2,
   "onlyInMap": []
  },
@@ -718,12 +718,12 @@
    "id": "LLP29",
    "name": "פלוגות רחפנים",
    "status": "match",
-   "iou": 1.0,
+   "iou": 0.999,
    "maxdev_m": 0,
    "upper_official": "2000",
    "upper_map": 2000,
    "modified": "2026-08-13",
-   "note": "מופיע בשכבת ה-GIS הרשמית של רת\"א (עודכנה 2026-08-13) ועדיין לא בטבלאות פרק א'-17. יש לבדוק NOTAM/פמ\"ת."
+   "note": null
   },
   {
    "id": "LLP30",
@@ -838,24 +838,24 @@
   {
    "id": "LLP32",
    "name": "רמלה",
-   "status": "match",
-   "iou": 1.0,
-   "maxdev_m": 0,
+   "status": "union",
+   "iou": 0.85,
+   "maxdev_m": 108851,
    "upper_official": "3000",
-   "upper_map": 3000,
+   "upper_map": 1500,
    "modified": "2016-07-06",
-   "note": "מופיע בשכבת ה-GIS של רת\"א (עודכן 2016-07-06) אך לא בפרק א'-17 העדכני – ייתכן שאינו בתוקף. מוצג מטעמי זהירות."
+   "note": "טבלת הפמ\"ת ושכבת ה-GIS של רת\"א אינן זהות (חפיפה 85%). מטעמי זהירות מוצג האיחוד של שתיהן."
   },
   {
    "id": "LLP33",
    "name": "נאעורה",
    "status": "match",
-   "iou": 1.0,
-   "maxdev_m": 0,
+   "iou": 0.998,
+   "maxdev_m": 4,
    "upper_official": "10000",
    "upper_map": 10000,
    "modified": "2026-08-13",
-   "note": "מופיע בשכבת ה-GIS הרשמית של רת\"א (עודכנה 2026-08-13) ועדיין לא בטבלאות פרק א'-17. יש לבדוק NOTAM/פמ\"ת."
+   "note": null
   },
   {
    "id": "LLP39",
