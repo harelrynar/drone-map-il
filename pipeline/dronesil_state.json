@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-01T04:48:49Z",
+ "checkedAt": "2026-12-02T04:49:10Z",
  "sources": {
   "אסורים_לטיסה_וCTRים.zip": "5ca685f9da5482eda1f91a2cebf9d175bdbd6a02126d6199d5ec870acd9ed21a",
   "RATAG_kmz.zip": "539840f396a3a74e1807778c6a6d0b787528beaec0ddfdb5b720b9ffbd981804"
@@ -10,6 +10,14 @@
   "nature": 542
  },
  "known": {
+  "prd:LLP32:alt3000": {
+   "kind": "prd",
+   "id": "LLP32",
+   "name": "רמלה",
+   "status": "alt3000",
+   "detail": "גובה עליון ברת\"א 3000 רגל, אצלנו 1500 רגל",
+   "firstSeen": "2026-12-02"
+  },
   "prd:LLR1:missing": {
    "kind": "prd",
    "id": "LLR1",
