@@ -496,3 +496,10 @@ body.measuring .base-tools{bottom:calc(var(--mbar-h,120px) + 24px + var(--safe-b
   body.measuring.sheet-open .measure-bar{display:none}
   .ms-btns button{padding:0 9px}
 }
+
+/* 1.15 – גרסה חדשה של האפליקציה (js/appupdate.js). מקבל עדיפות על באנר עדכון הנתונים */
+.banner.appupd{background:#0b5d3b}
+.banner.appupd b{color:#b7f7c9}
+.appupd-sum{margin-top:3px;font-size:12.5px;opacity:.92;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#appUpd:not([hidden]) ~ #banner{display:none}
+.appupd-list li{margin-bottom:10px;line-height:1.5}
