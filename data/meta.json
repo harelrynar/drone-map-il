@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.15",
+   "date": "2026-12-04",
+   "he": "הודעה על גרסה חדשה: כשיוצאת גרסה חדשה של המפה מופיע באנר עם תקציר וכפתור \"עדכן עכשיו\", ואחרי העדכון – \"מה חדש\" עם כל מה שנוסף מאז הביקור הקודם. עובד גם באפליקציה המותקנת בטלפון.",
+   "en": "New-version notice: when a new version of the map comes out, a banner shows a summary and an \"Update now\" button, and after updating, \"What's new\" lists everything added since your last visit. Works in the installed phone app too."
+  },
+  {
    "version": "1.14",
    "date": "2026-12-01",
    "he": "מדידת מרחק על המפה: כפתור הסרגל ליד מפה/תצ״א. נוגעים במפה כדי להוסיף נקודות, ורואים מרחק וכיוון לכל קטע, סה״כ, ושטח כשסוגרים צורה. אפשר לגרור נקודות, למדוד מהמיקום שלי ולעבור בין ק״מ למייל ימי.",

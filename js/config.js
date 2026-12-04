@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.14",
+  version: "1.15",
 
   map: {
     center: [31.45, 34.95],
@@ -46,7 +46,8 @@ window.APP_CONFIG = {
     feedback: true,          // 1.10: "משוב והצעות" + "דווח" בכרטיס אזור/נוטאם (Google Form)
     satellite: true,         // 1.13: מתג מפה / תצ"א (Esri World Imagery)
     tapClose: true,          // 1.13.2: נגיעה במפה כשחלון פתוח – רק סוגרת אותו
-    measure: true            // 1.14: מדידת מרחק – כפתור סרגל ליד מפה/תצ"א (js/measure.js)
+    measure: true,           // 1.14: מדידת מרחק – כפתור סרגל ליד מפה/תצ"א (js/measure.js)
+    appUpdate: true          // 1.15: באנר "גרסה חדשה זמינה – עדכן עכשיו" + "עודכן לגרסה X – מה חדש" (js/appupdate.js)
   },
 
   /* 1.13 – תצ"א. Esri World Imagery: חינם עם ייחוס, בלי מפתח. אם מחליפים ספק – רק כאן. */
