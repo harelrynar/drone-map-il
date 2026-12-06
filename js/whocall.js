@@ -7,6 +7,7 @@
  *
  * מקור הפרטים: רק מה שכבר קיים בנתוני המפה (פמ"ת א'-17, א'-07, ב'-09, פרקי המנחתים), ובנוטאם –
  * מספרי טלפון שמופיעים בנוסח הנוטאם עצמו (מסומנים ככאלה). המודול לא מוסיף מספרים משלו.
+ * 1.16: בתחתית החלון "ספר טלפונים מהפמ"ת" (data/directory.json – א'-07, א'-11, א'-12), מקופל.
  *
  * WhoCall.build(zones, near, ctx) -> { steps, count }
  * WhoCall.buttonHtml / panelHtml / briefText
@@ -42,6 +43,7 @@
         "מועד: ________ עד ________", "שם המפעיל: ________ · טלפון: ________", "סוג הכלי ומשקל: ________"],
       nearCity: " (ליד {c})", altSel: "עד {a} מ' מעל הקרקע", altNone: "________ מ' מעל הקרקע",
       ground: " · גובה הקרקע כ-{g} מ' מעל פני הים",
+      dirTitle: "ספר טלפונים מהפמ\"ת", dirSub: "מודיעין טיס, משרד נוטאם, יחידות בקרה ומתא\"מים", dirSrc: "מקור", dirAs: "נבדק מול",
       fine: "הפרטים נלקחו מהפמ\"ת ומהנוטאם כפי שהם מופיעים במפה. ייתכן שמספר השתנה – אם אין מענה, בדקו בפרסום המקורי."
     },
     en: {
@@ -72,6 +74,7 @@
         "Time: ________ to ________", "Operator: ________ · phone: ________", "Aircraft type and weight: ________"],
       nearCity: " (near {c})", altSel: "up to {a} m above ground", altNone: "________ m above ground",
       ground: " · ground elevation about {g} m AMSL",
+      dirTitle: "AIP phone directory", dirSub: "AIS, NOTAM office, ATC units, training coordination", dirSrc: "Source", dirAs: "Checked against",
       fine: "Details are taken from the AIP and NOTAM as shown on the map. Numbers may change – if there is no answer, check the original publication."
     }
   };
@@ -160,7 +163,22 @@
     return `<h3 class="wc-title">${o.esc(t(L, "title"))}</h3><ol class="wc-steps">${steps}</ol>
       <div class="wc-brief"><b>${o.esc(t(L, "briefTitle"))}</b><pre id="wcBrief">${o.esc(o.brief)}</pre>
         <div class="wc-brief-acts"><button class="btn" type="button" data-act="wcCopy">⧉ ${o.esc(t(L, "briefCopy"))}</button>${share}</div></div>
-      <p class="fine">${o.esc(t(L, "fine"))}</p>`;
+      ${directoryHtml(o.directory, o)}<p class="fine">${o.esc(t(L, "fine"))}</p>`;
+  }
+
+  /** 1.16 – general AIP phone list (data/directory.json), folded under the steps */
+  function directoryHtml(dir, o) {
+    if (!dir || !dir.groups || !dir.groups.length) return "";
+    const L = o.lang, en = L === "en";
+    const groups = dir.groups.map(g => {
+      const src = g.source ? ` <small class="wc-dsrc">${o.esc(t(L, "dirSrc"))}: ${g.source.url ? `<a href="${o.esc(g.source.url)}" target="_blank" rel="noopener">${o.esc(o.L_(g.source.name))}</a>` : o.esc(o.L_(g.source.name))}</small>` : "";
+      return `<section class="wc-dgrp"><h4>${o.esc(o.L_(g.title))}${src}</h4>${g.note ? `<p class="wc-dnote">${o.esc(o.L_(g.note))}</p>` : ""}
+        <div class="wc-acts wc-dacts">${g.items.map(c => contactBtn(c, o, false)).join("")}</div></section>`;
+    }).join("");
+    const notes = ((dir.notes && (dir.notes[L] || dir.notes.he)) || []).map(n => `<li>${o.esc(n)}</li>`).join("");
+    return `<details class="wc-dir" data-wc-dir><summary><b>📒 ${o.esc(t(L, "dirTitle"))}</b><small>${o.esc(t(L, "dirSub"))}</small></summary>
+      ${groups}${notes ? `<ul class="wc-dnotes">${notes}</ul>` : ""}
+      ${dir.edition ? `<p class="wc-dsrc">${o.esc(t(L, "dirAs"))}: ${o.esc(en ? dir.edition.replace("פמ\"ת עדכון", "AIP amendment") : dir.edition)}</p>` : ""}</details>`;
   }
 
   /** x: { coords, city, zones:[names], altM, groundM } */
@@ -174,5 +192,5 @@
       .replace("{ground}", x.groundM != null ? T_.ground.replace("{g}", Math.round(x.groundM)) : "")).join("\n");
   }
 
-  window.WhoCall = { build, buttonHtml, panelHtml, briefText, t };
+  window.WhoCall = { build, buttonHtml, panelHtml, briefText, directoryHtml, t };
 })();

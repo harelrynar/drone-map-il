@@ -428,6 +428,7 @@
     res.steps.forEach(s => s.zones.forEach(z => { const n = z.designator || L_(z.name); if (!zones.includes(n)) zones.push(n); }));
     const elev = state.pt && samePt([state.pt.lat, state.pt.lon], lat, lon) ? state.pt.elev : null;
     return Object.assign(xo(), {
+      directory: CFG.features.directory !== false ? state.directory : null,   // 1.16
       open: samePt(state.wcOpenAt, lat, lon),
       brief: WhoCall.briefText({ coords: fmtCoord(lat, lon), city: nearestCity(lat, lon), zones: zones.slice(0, 6), altM: state.altM, groundM: elev }, state.lang)
     });
@@ -453,7 +454,10 @@
   function drawWhoCall() {
     const box = $("#wcBox"), pt = state.pt; if (!box || box.hidden || !pt) return;
     const res = whoCallResult(wcZones(pt), pt.near);
+    const dirOpen = !!(box.querySelector("details.wc-dir") || {}).open;   // 1.16: keep the phone list open on redraw
     box.innerHTML = WhoCall.panelHtml(res, whoCallOpts(pt.lat, pt.lon, res));
+    const d = box.querySelector("details.wc-dir");
+    if (d) { d.open = dirOpen; d.addEventListener("toggle", () => { if (d.open) Track("whocall-dir"); }); }
   }
 
   /* NOTAMs whose Q-code is QOB.. are obstacles (cranes, masts) – listed with the OSM obstacles */
@@ -746,7 +750,7 @@
     if (act === "coords") { const v = Geo.parseCoords($("#coordIn").value); if (!v) toast(T("badCoords")); else { map.setView(v, Math.max(map.getZoom(), 12)); openPoint(v[0], v[1]); } }
     if (act === "resetFilters") { state.altM = null; state.when = null; state.showInactive = false; persistFilters(); drawZones(); openFilters(); }
   });
-  $("#sheetBody").addEventListener("click", e => { const a = e.target.closest("[data-wc]"); if (a) Track("whocall-" + a.dataset.wc); });
+  $("#sheetBody").addEventListener("click", e => { const a = e.target.closest("[data-wc]"); if (a) Track("whocall-" + a.dataset.wc, { from: a.closest("[data-wc-dir]") ? "dir" : "step" }); });
   $("#sheetBody").addEventListener("change", e => {
     const t = e.target;
     if (t.matches("[data-xl]")) setExtraLayer(t.dataset.xl, t.checked);
@@ -1356,6 +1360,7 @@
       try { state.overlays = await getJSON("data/overlays.json"); } catch (e) { state.overlays = []; }
       try { state.crosscheck = await getJSON("data/crosscheck.json"); } catch (e) { state.crosscheck = null; }
       try { state.versions = await getJSON("data/versions.json"); } catch (e) { state.versions = null; }
+      try { state.directory = await getJSON("data/directory.json"); } catch (e) { state.directory = null; }   // 1.16
       state.overlays.forEach(o => { if ((state.ovlState[o.id] || {}).on) setOverlay(o.id, true); });
       $("#demoRibbon").hidden = !meta.demo;
       drawBasemap(); renderBanner(); drawZones(); applyLang(); updatePlacesDot();

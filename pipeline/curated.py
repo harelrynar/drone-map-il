@@ -60,7 +60,7 @@ REMARKS = {
     "LLD28": ("גליל הצנחה חוף התמרים.", "Parachuting area."),
     "LLD29": ("גליל הצנחה באר שבע.", "Beersheba parachuting area."),
     "LLD30": ("טורבינות רוח בעמק הבכא.", "Wind turbines."),
-    "LLD31": ("הטסת כטב\"ם בהתאם להנחיות ניתוח מרחב אווירי, תוך שמירה של 500 רגל מכל תשתית אחרת.", "UAS per airspace analysis, keep 500 ft from other infrastructure."),
+    "LLD31": ("הטסת כטב\"ם בהתאם להנחיות ניתוח מרחב אווירי, תוך שמירה של 500 רגל מכל תשתית אחרת. לתיאום טיסה: חברת קרונוס אוטונומיים.", "UAS per airspace analysis, keep 500 ft from other infrastructure. Coordination: Kronos Autonomous."),
     "LLD34": ("מנחתי טיסנים.", "Model aircraft fields."),
     "LLD35": ("לתיאום: מנהל חמ\"ל אינטל.", "Coordination: Intel ops room."),
     "LLD37": ("גליל הצנחה מחניים מערב (בתוך CTR ראש פינה).", "Mahanayim West parachuting area."),
@@ -86,7 +86,7 @@ CONTACTS = {
     "LLP14": [ph("054-3390262", "משה ישראל"), ph("052-5773105", "יוסי שמש"), ph("052-8686406", "ניר כהן"), ph("052-3678550", "אריה גלוטמן")],
     "LLP22": [ph("054-9992044", "קב\"ט"), ph("052-3678155", "קב\"ט")],
     "LLR20": [ph("054-2518700", "עינב ליברמן"), em("einavlib@gmail.com"), ph("052-5365141", "אור אלרון – מפעיל מנחת"), ph("054-2519100", "דן מוקדי"), em("danm@parardive.co.il")],
-    "LLD31": [ph("054-2479323", "יוסי מעוז (קב\"ט)")],
+    "LLD31": [ph("054-2083126", "קרונוס אוטונומיים – תיאום", "Kronos Autonomous – coordination")],  # AIP 2/26
     "LLD35": [ph("08-6121111", "חמ\"ל אינטל")],
     "LLD39": [ph("052-3792937", "חמ\"ל 9950")], "LLD40": [ph("052-3792937", "חמ\"ל 9950")],
     "LLD41": [ph(ATC["רמת דוד"], "מגדל רמת דוד", "Ramat David TWR")], "LLD44": [ph(ATC["רמת דוד"], "מגדל רמת דוד", "Ramat David TWR")],

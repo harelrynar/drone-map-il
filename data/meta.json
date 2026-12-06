@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.16",
+   "date": "2026-12-06",
+   "he": "מספרי טלפון: עודכנו לפי הפמ\"ת החדש (26.11) – מבצעים כימניר, רמת חובב (LLD31) ומנחת הלל יפה. ב\"למי מתקשרים?\" נוסף ספר טלפונים מהפמ\"ת: מודיעין טיס, משרד נוטאם, יחידות הבקרה והמתא\"מים.",
+   "en": "Phone numbers updated to the new AIP amendment (26 Nov): Chemnir ops, Ramat Hovav (LLD31) and Hillel Yaffe heliport. \"Who do I call?\" now has an AIP phone directory: AIS, NOTAM office, ATC units and training coordination centers."
+  },
+  {
    "version": "1.15",
    "date": "2026-12-04",
    "he": "הודעה על גרסה חדשה: כשיוצאת גרסה חדשה של המפה מופיע באנר עם תקציר וכפתור \"עדכן עכשיו\", ואחרי העדכון – \"מה חדש\" עם כל מה שנוסף מאז הביקור הקודם. עובד גם באפליקציה המותקנת בטלפון.",

@@ -1,0 +1,360 @@
+{
+ "edition": "פמ\"ת עדכון 2/26 (26.11.2026)",
+ "checked": "2026-12-06",
+ "groups": [
+  {
+   "id": "ais",
+   "title": {
+    "he": "מודיעין טיס ומשרד נוטאם",
+    "en": "Flight information (AIS) and NOTAM office"
+   },
+   "note": {
+    "he": "תוכנית טיסה, בקשה לסגירה אווירית ופעילות כטב\"ם מחוץ לאזורי הטיסה. מודיעין טיס פעיל 24 שעות.",
+    "en": "Flight plans, airspace-closure requests, UAS activity outside the published UAS areas. AIS is open 24/7."
+   },
+   "source": {
+    "name": {
+     "he": "פמ\"ת א'-12, א'-11",
+     "en": "AIP A-12, A-11"
+    },
+    "url": "https://www.gov.il/he/pages/aip?chapterIndex=4"
+   },
+   "items": [
+    {
+     "type": "phone",
+     "value": "03-9756215",
+     "label": {
+      "he": "מודיעין טיס (גם ‎03‑9756216, ‎03‑9756217)",
+      "en": "AIS (also 03‑9756216/7)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "050-9756217",
+     "label": {
+      "he": "ראש משמרת מודיעין טיס",
+      "en": "AIS shift supervisor"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "03-9756218",
+     "label": {
+      "he": "משרד נוטאם",
+      "en": "NOTAM office"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "03-9756220",
+     "label": {
+      "he": "משרד נוטאם",
+      "en": "NOTAM office"
+     }
+    },
+    {
+     "type": "email",
+     "value": "fpl@iaa.gov.il",
+     "label": {
+      "he": "תוכניות טיסה",
+      "en": "Flight plans"
+     }
+    },
+    {
+     "type": "email",
+     "value": "notamoffice@iaa.gov.il",
+     "label": {
+      "he": "משרד נוטאם – סגירה אווירית (וגם nofm@iaa.gov.il)",
+      "en": "NOTAM office – closures (also nofm@iaa.gov.il)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "atc-civ",
+   "title": {
+    "he": "יחידות בקרה אזרחיות",
+    "en": "Civil ATC units"
+   },
+   "source": {
+    "name": {
+     "he": "פמ\"ת א'-07 סעיף 10",
+     "en": "AIP A-07 §10"
+    },
+    "url": "https://www.gov.il/he/pages/aip?chapterIndex=4"
+   },
+   "items": [
+    {
+     "type": "phone",
+     "value": "03-9758666",
+     "label": {
+      "he": "בן גוריון מגדל",
+      "en": "Ben Gurion TWR"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "03-9758110",
+     "label": {
+      "he": "בן גוריון מכ\"ם",
+      "en": "Ben Gurion radar"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6166222",
+     "label": {
+      "he": "בקרה צפון",
+      "en": "North Control"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6833212",
+     "label": {
+      "he": "בקרה דרום",
+      "en": "South Control"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6136210",
+     "label": {
+      "he": "ראש פינה",
+      "en": "Rosh Pina"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-8476120",
+     "label": {
+      "he": "חיפה",
+      "en": "Haifa"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "09-9719554",
+     "label": {
+      "he": "הרצליה (גם ‎09‑9719559)",
+      "en": "Herzliya (also 09‑9719559)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-9553666",
+     "label": {
+      "he": "אילת רמון",
+      "en": "Eilat Ramon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "atc-mil",
+   "title": {
+    "he": "יחידות צבאיות",
+    "en": "Military units"
+   },
+   "source": {
+    "name": {
+     "he": "פמ\"ת א'-07 סעיף 10",
+     "en": "AIP A-07 §10"
+    },
+    "url": "https://www.gov.il/he/pages/aip?chapterIndex=4"
+   },
+   "items": [
+    {
+     "type": "phone",
+     "value": "04-6926211",
+     "label": {
+      "he": "פלוטו מערב",
+      "en": "Pluto West"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6926239",
+     "label": {
+      "he": "פלוטו מזרח",
+      "en": "Pluto East"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6926738",
+     "label": {
+      "he": "עמדת רוק\"ק צפון",
+      "en": "North low-level station"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6502307",
+     "label": {
+      "he": "חגב",
+      "en": "Hagav"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6502308",
+     "label": {
+      "he": "מש\"ק טקטי דרום",
+      "en": "South tactical"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-9907913",
+     "label": {
+      "he": "קדם",
+      "en": "Kedem"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "073-3636954",
+     "label": {
+      "he": "תל נוף (גם ‎073‑3636955)",
+      "en": "Tel Nof (also 073‑3636955)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6092960",
+     "label": {
+      "he": "רמת דוד",
+      "en": "Ramat David"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6505906",
+     "label": {
+      "he": "רמון",
+      "en": "Ramon AB"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "076-8638322",
+     "label": {
+      "he": "פלמחים (גם ‎076‑8638323)",
+      "en": "Palmachim (also 076‑8638323)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "073-3485024",
+     "label": {
+      "he": "חצור",
+      "en": "Hatzor"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6359966",
+     "label": {
+      "he": "עובדה",
+      "en": "Ovda"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6823080",
+     "label": {
+      "he": "נגב",
+      "en": "Negev"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-6501402",
+     "label": {
+      "he": "נבטים",
+      "en": "Nevatim"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "08-9906320",
+     "label": {
+      "he": "חצרים",
+      "en": "Hatzerim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "title": {
+    "he": "מתא\"מים – שטחי אש",
+    "en": "Training coordination centers – firing areas"
+   },
+   "note": {
+    "he": "אישור בכתב לטיסה בשטח אש בשעות הפעילות שלו.",
+    "en": "Written approval for flying in a firing area while it is active."
+   },
+   "source": {
+    "name": {
+     "he": "פמ\"ת א'-11 סעיף 3",
+     "en": "AIP A-11 §3"
+    },
+    "url": "https://www.gov.il/he/pages/aip?chapterIndex=4"
+   },
+   "items": [
+    {
+     "type": "phone",
+     "value": "08-9902926",
+     "label": {
+      "he": "מתא\"מ פיקוד דרום – באר שבע ודרומה (גם ‎08‑9902928)",
+      "en": "Southern Cmd – Beersheba and south (also 08‑9902928)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "02-5305042",
+     "label": {
+      "he": "מתא\"מ פיקוד מרכז – באר שבע עד חדרה (גם ‎02‑5305041)",
+      "en": "Central Cmd – Beersheba to Hadera (also 02‑5305041)"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "073-3483007",
+     "label": {
+      "he": "מתא\"מ פיקוד צפון – חדרה וצפונה",
+      "en": "Northern Cmd – Hadera and north"
+     }
+    },
+    {
+     "type": "email",
+     "value": "pakmaz64@gmail.com",
+     "label": {
+      "he": "מתא\"מ פיקוד צפון",
+      "en": "Northern Cmd"
+     }
+    },
+    {
+     "type": "phone",
+     "value": "04-6977808",
+     "label": {
+      "he": "מתא\"מ 210 – רמת הגולן",
+      "en": "210 – Golan Heights"
+     }
+    }
+   ]
+  }
+ ],
+ "notes": {
+  "he": [
+   "הפמ\"ת לא מפרטת איזו יחידת בקרה מאשרת כל אזור כטב\"ם – פנו ליחידה של המרחב שבו אתם טסים.",
+   "יהודה ושומרון (LLP171–173): הפמ\"ת מחייבת תיאום \"מול הגורם הצבאי הרלוונטי\" אבל לא מפרסמת מספר. לא הוספנו מספרים שלא פורסמו רשמית."
+  ],
+  "en": [
+   "The AIP does not state which ATC unit approves each UAS area – contact the unit for the airspace you fly in.",
+   "Judea and Samaria (LLP171–173): the AIP requires coordination with \"the relevant military authority\" but publishes no number. We do not add unofficial numbers."
+  ]
+ }
+}

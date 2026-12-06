@@ -20,7 +20,7 @@ def poly(*pts): return [P(p) for p in pts]
 def ph(v, he, en=None): return {"label": {"he": he, "en": en or he}, "value": v, "type": "phone"}
 TELNOF = ph("073-3636954", "מגדל תל נוף", "Tel Nof TWR")
 PALMACHIM = ph("03-9432555", "מפי\"כ פלמחים", "Palmachim")
-CHEMNIR = ph("08-8587003", "מבצעים כימניר", "Chemnir ops")
+CHEMNIR = ph("08-9367572", "מבצעים כימניר", "Chemnir ops")  # AIP 2/26 (26.11.2026); was 08-8587003
 TELEM = ph("08-9924310", "מבצעים תלם", "Telem ops")
 REQ5 = "תכנון ההפעלה – בהגשת בקשה למשרד נוטאם 5 ימי עבודה מראש."
 GEN = "תחילת פעילות בכל אזור דורשת אישור יחידת הנת\"א. מהגובה המרבי מפרידה יחידת הנת\"א 1,500 רגל מכלי טיס אזרחי מאויש."

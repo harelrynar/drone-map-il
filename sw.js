@@ -12,7 +12,7 @@
  *
  * בשינוי בקובץ הזה – להעלות את VERSION, כדי שהדפדפן יתקין את החדש.
  * ========================================================= */
-const VERSION = "1.15";
+const VERSION = "1.16";
 const CACHE = "uasmap-" + VERSION;
 const FONTS = "uasmap-fonts";
 
@@ -25,7 +25,7 @@ const PRECACHE = [
   "js/app.js", "js/pwa.js", "js/appupdate.js",
   "img/icon-192.png", "img/apple-touch-icon.png",
   "data/basemap.json", "data/meta.json", "data/zones.json", "data/notams.json",
-  "data/overlays.json", "data/versions.json", "data/crosscheck.json"
+  "data/overlays.json", "data/versions.json", "data/crosscheck.json", "data/directory.json"
 ];
 
 /* זמן המתנה לרשת לפני שמציגים עותק שמור (אם יש) */
