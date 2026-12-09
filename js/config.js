@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.16",
+  version: "1.16.1",
 
   map: {
     center: [31.45, 34.95],
@@ -51,11 +51,15 @@ window.APP_CONFIG = {
     appUpdate: true          // 1.15: באנר "גרסה חדשה זמינה – עדכן עכשיו" + "עודכן לגרסה X – מה חדש" (js/appupdate.js)
   },
 
-  /* 1.13 – תצ"א. Esri World Imagery: חינם עם ייחוס, בלי מפתח. אם מחליפים ספק – רק כאן. */
+  /* 1.13 – תצ"א. Esri World Imagery. מ-1.16.1: דרך שירות ה-basemap הרשמי עם מפתח API (חשבון ArcGIS
+     Location Platform חינמי, תנאי Esri). המפתח גלוי בקוד, ולכן חובה להגביל אותו ב-ArcGIS לדומיין
+     harelrynar.github.io (Referrer). כל עוד apiKey ריק – נשאר השירות הישן בלי מפתח (legacyUrl). */
   satellite: {
-    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    apiKey: "AAPTaWGMaS_6NVUfDl-0Pbv7dzA..Zg1wQGts7h-h4zH0AkVS_N8rqSMoRfDCmH-CxEeCkiDBqp-V6Aaxg90jgpXqxN5kpShQ32YzIBvwGZ6t3pxCUlv5jmd05TT4Dxv53R1x7XLioDlOypuD8NkrMa6LoCXciGw0WDS8BKdRUrwSNkSoRSlW-Glt3VmMbzTHOWiI34rA5RWTAr_7g_vEMRI-XoAy1-Ms-B2mG6UD06yfsVoYdwAyadnL41fpP4EFJn9B9eL84a2AImskVhPuRQ..AT1_coHzchWw",   // נוצר 09.12.2026 ("מפת רחפנים – תצ\"א"), מוגבל ל-harelrynar.github.io. לחדש לפני התפוגה.
+    url: "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token={token}",
+    legacyUrl: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     maxNativeZoom: 18,
-    attribution: "תצ\"א/Imagery © Esri, Maxar, Earthstar Geographics"
+    attribution: "Powered by Esri · תצ\"א/Imagery © Esri, Maxar, Earthstar Geographics"
   },
 
   /* 1.10 – טופס משוב (Google Forms של הבעלים, "מפת אזורי כטב״ם – משוב"). התשובות נכנסות לגיליון

@@ -118,7 +118,8 @@
   let satTiles = null, base = "map";
   function makeSat() {
     const sc = CFG.satellite;
-    const t = L.tileLayer(sc.url, { maxZoom: 18, maxNativeZoom: sc.maxNativeZoom, attribution: sc.attribution });
+    const url = sc.apiKey ? sc.url.replace("{token}", encodeURIComponent(sc.apiKey)) : (sc.legacyUrl || sc.url);
+    const t = L.tileLayer(url, { maxZoom: 18, maxNativeZoom: sc.maxNativeZoom, attribution: sc.attribution });
     let ok = 0, bad = 0;
     t.on("tileload", () => { ok++; });
     t.on("tileerror", () => {

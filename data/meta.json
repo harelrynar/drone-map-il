@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.16.1",
+   "date": "2026-12-09",
+   "he": "תמונות הלוויין (תצ\"א) נטענות עכשיו דרך השירות הרשמי של Esri. כשאין הגבלות בנקודה כתוב \"לא נמצאו הגבלות במפה הזו\", עם תזכורת לבדוק בפמ\"ת ובנוטאם, ובהערה מופיע \"אתר עצמאי\".",
+   "en": "Satellite imagery now loads through Esri's official service. When a point has no restrictions it now says \"No restrictions found on this map\", with a reminder to check the AIP and NOTAMs, and the note now opens with \"An independent site\"."
+  },
+  {
    "version": "1.16",
    "date": "2026-12-06",
    "he": "מספרי טלפון: עודכנו לפי הפמ\"ת החדש (26.11) – מבצעים כימניר, רמת חובב (LLD31) ומנחת הלל יפה. ב\"למי מתקשרים?\" נוסף ספר טלפונים מהפמ\"ת: מודיעין טיס, משרד נוטאם, יחידות הבקרה והמתא\"מים.",
