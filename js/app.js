@@ -343,10 +343,10 @@
     }
     if (X.osm) html += `<div id="pplBox" class="xbox">${Osm.peopleHtml(null, xo())}</div><div id="obsBox" class="xbox">${Osm.obstaclesHtml(null, xo())}</div>`;
     if (X.traffic) html += `<div id="tfcBox" class="xbox">${Traffic.nearHtml(lat, lon, xo())}</div>`;
-    if (X.cell) html += `<div id="cellBox" class="xbox">${Cell.boxHtml(null, cellO(lat, lon))}</div>`;
     html += generalNoticesHtml();
     html += vlosHtml();
     html += `<p class="disclaimer">${esc(T("disclaimer"))}</p>`;
+    if (X.cell) html += `<div id="cellBox">${Cell.boxHtml(null, xo())}</div>`;   // 1.17 – last line of the panel
     openSheet(`<div class="ptv">${html}</div>`, "point");
     if (wxIsOpenFor(lat, lon)) showWeather(lat, lon); else state.wxOpenAt = null;
     loadPointExtras(lat, lon, here, near, v[0]);
@@ -415,13 +415,13 @@
   const xo = () => ({ lang: state.lang, esc, L_, layers: CFG.layers, altM: state.altM });
   const samePt = (a, lat, lon) => !!(a && Math.abs(a[0] - lat) < 1e-6 && Math.abs(a[1] - lon) < 1e-6);
 
-  function nearestCity(lat, lon, maxM, he) {
-    let best = null, bd = maxM || 6000;
+  function nearestCity(lat, lon) {
+    let best = null, bd = 6000;
     ((state.basemap && state.basemap.cities) || []).concat((CFG.features.psPlaces !== false && state.basemap && state.basemap.places) || []).forEach(c => {
       const d = Geo.distanceM(lat, lon, c.c[1], c.c[0]);
       if (d < bd) { bd = d; best = c; }
     });
-    return best ? (he || state.lang === "he" ? best.he : best.en) : "";
+    return best ? (state.lang === "he" ? best.he : best.en) : "";
   }
   function whoCallResult(here, near) {
     return WhoCall.build(here, near, { layerKey, timeStatus, severity: k => (CFG.layers[k] || {}).severity || 0 });
@@ -491,7 +491,6 @@
     if (X.cell) Cell.at(lat, lon).then(r => { if (!live()) return; state.pt.cell = r; drawPointExtras(); })
       .catch(e => { console.warn(e); if (!live()) return; state.pt.cell = { error: true, noIndex: / 404$/.test(e.message) }; drawPointExtras(); });
   }
-  // 1.17 – the Ministry of Communications map can't open at a point; we copy the nearest place name for its search box
   // active NOTAMs that ban cellular links for UAS (e.g. C2250/26) – shown on top of the coverage data
   function cellBans() {
     const t = nowT();
@@ -500,7 +499,7 @@
       .filter(n => (!n.valid || !n.valid.to || new Date(n.valid.to) >= t) && (!n.valid || !n.valid.from || new Date(n.valid.from) <= t))
       .map(n => ({ id: n.id, to: n.valid && n.valid.to, he: n.summary && n.summary.he }));
   }
-  const cellO = (lat, lon) => Object.assign(xo(), { city: nearestCity(lat, lon, 15000, true), bans: cellBans(), fmtTime });
+
   function drawPointExtras() {
     const pt = state.pt; if (!pt || sheetKind !== "point") return;
     const o = xo();
@@ -544,7 +543,7 @@
       }
     }
     const tf = $("#tfcBox"); if (tf && X.traffic) tf.innerHTML = Traffic.nearHtml(pt.lat, pt.lon, o);
-    const cb = $("#cellBox"); if (cb && X.cell) { const op = !!(cb.querySelector("details.finfo") || {}).open; cb.innerHTML = Cell.boxHtml(pt.cell, cellO(pt.lat, pt.lon)); const d = cb.querySelector("details.finfo"); if (d) d.open = op; }
+    const cb = $("#cellBox"); if (cb && X.cell) cb.innerHTML = Cell.boxHtml(pt.cell, o);
     drawWhoCall();   // the brief includes the ground elevation once it is known
   }
   // low-level traffic – first row of the Layers panel
@@ -570,7 +569,7 @@
     if (X.osm) h += `<p class="fine">${he ? "מכשולים, שטח בנוי וריכוזי קהל מבוססים על OpenStreetMap ואינם מלאים." : "Obstacles, built-up areas and crowd places come from OpenStreetMap and are incomplete."}</p>`;
     if (X.cell) h += Cell.bansHtml(Object.assign(xo(), { bans: cellBans(), fmtTime })) + `<div class="lrows">` + row("cell", "x-cell", Cell.t(state.lang, "layer"), Cell.t(state.lang, "zoomHint").replace("{z}", Cell.cfg.minZoom))
       .replace("</span><small>", ` <em class="newtag">${he ? "חדש" : "new"}</em></span><small>`) + `</div>${Cell.legendHtml(state.lang)}
-      <p class="fine">${he ? "ממוצע בדיקות Speedtest מטלפונים, כל המפעילים יחד, בגובה הקרקע (Ookla). פירוט לפי מפעיל – בחלון של כל נקודה." : "Average of phone Speedtest runs, all operators, at ground level (Ookla). Per-operator detail – in each point's panel."}</p>`;
+      <p class="fine">${he ? "ממוצע בדיקות Speedtest מטלפונים, כל המפעילים יחד, בגובה הקרקע (Ookla). המצב בנקודה מופיע בתחתית החלון שלה." : "Average of phone Speedtest runs, all operators, at ground level (Ookla). The level at a point is shown at the bottom of its panel."}</p>`;
     return h;
   }
   function setExtraLayer(k, v) {
@@ -745,11 +744,6 @@
       else { state.watch = state.watch.filter(w => !(Math.abs(w.lat - lat) < 1e-4 && Math.abs(w.lon - lon) < 1e-4)); store.set("watch", state.watch); drawWatch(); updatePlacesDot(); } rerender = true; openPoint(lat, lon); rerender = false;
     }
     if (act === "wx") toggleWeather(b);
-    if (act === "cellMoc") {   // 1.17 – the link opens in a new tab; copy the place name for the ministry map's search box
-      const c = b.dataset.city;
-      if (c) { try { navigator.clipboard.writeText(c).then(() => toast(Cell.t(state.lang, "copied").replace("{c}", c))).catch(() => {}); } catch (x) {} }
-      Track("cell-moc", { city: !!c });
-    }
     if (act === "wc") toggleWhoCall(b);
     if (act === "wcCopy" || act === "wcShare") {
       const txt = ($("#wcBrief") || {}).textContent || "";

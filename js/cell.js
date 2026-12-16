@@ -4,11 +4,12 @@
  *
  * הנתונים נבנים מראש (pipeline/cell_build.py ב-GitHub Actions, פעם בחודש) – משבצות z16 (כ-600 מ'),
  * ממוצע של שני הרבעונים האחרונים שפורסמו, כל המפעילים יחד. קובץ לכל משבצת z10 (כ-35 ק"מ),
- * כך שהטלפון מוריד רק את מה שמוצג. אין פירוט לפי מפעיל – בשביל זה יש קישור למפת משרד התקשורת.
+ * כך שהטלפון מוריד רק את מה שמוצג. אין פירוט לפי מפעיל.
  *
  * Cell.init(map, { on })   · Cell.set(on)
  * Cell.at(lat, lon)        -> Promise<{ ok, tile, near, idx }>
- * Cell.boxHtml(res, o)     -> HTML for the point panel   (o: { lang, esc, city })
+ * Cell.boxHtml(res, o)     -> one coloured line for the bottom of the point panel  (o: { lang, esc })
+ * Cell.bansHtml(o)         -> NOTAM warning for the layers panel  (o: { lang, esc, bans, fmtTime })
  * Cell.legendHtml(lang)
  *
  * מגבלה חשובה: המדידות נעשו בטלפונים ברמת הקרקע. בגובה טיסה הקליטה יכולה להיות שונה מאוד.
@@ -20,7 +21,6 @@
     minZoom: 9,
     opacity: 0.55,
     fewTests: 3,               // פחות בדיקות מזה = "מעט מדידות"
-    mocUrl: "https://israelmoc.cellmaps.com/?page=Map",
     // מהירות הורדה (Mbps): גבול עליון של כל דרגה
     steps: [
       { max: 5, c: "#c62828", he: "חלשה מאוד", en: "Very weak" },
@@ -33,30 +33,14 @@
   }, (window.APP_CONFIG && window.APP_CONFIG.cell) || {});
 
   const TXT = {
-    he: {
-      title: "קליטה סלולרית (כל המפעילים)", loading: "בודק…", loadErr: "נתוני הקליטה לא נטענו. בדקו את החיבור.",
-      down: "הורדה", up: "העלאה", lat: "השהיה", tests: "{n} בדיקות", test1: "בדיקה אחת", few: "מעט מדידות – הערכה גסה",
-      nearOnly: "אין מדידות במשבצת הזו. בסביבה (עד כ-1 ק\"מ):",
-      none: "אין מדידות באזור. ייתכן שאין שם קליטה, או שפשוט לא נבדק.",
-      noData: "אין עדיין נתוני קליטה במפה.",
-      caveat: "ממוצע של בדיקות Speedtest מטלפונים, כל המפעילים יחד, במשבצת של כ-600 מ'. המדידות נעשו בגובה הקרקע, ובגובה טיסה הקליטה יכולה להיות שונה.",
-      period: "תקופת המדידות: {a} עד {b}.", src: "מקור: Speedtest® by Ookla® (CC BY-NC-SA 4.0).",
-      about: "על הנתונים", moc: "מפת משרד התקשורת – לפי מפעיל", mocCity: "\"{c}\" יועתק. הדביקו בחיפוש שבמפה.",
-      mocNoCity: "המפה תיפתח על כל הארץ. חפשו בה את המקום.", copied: "\"{c}\" הועתק – הדביקו בחיפוש",
+    he: { short: "קליטה סלולרית", noMeas: "אין מדידות", loading: "בודק…", loadErr: "לא נטען",
+      noData: "אין נתונים",
       layer: "קליטה סלולרית (מהירות הורדה)", zoomHint: "מקירוב {z}", legend: "Mbps",
       banTitle: "אסור להשתמש בתקשורת סלולרית בהפעלת כטב\"ם",
       banBody: "לפי נוטאם {id}, בכל מרחב ה-FIR, בתוקף עד {to}. נתוני הקליטה כאן מיועדים לטלפון של המטיס והצוות על הקרקע (תיאום, שיחות חירום), לא לשליטה בכטב\"ם או להעברת נתונים ממנו."
     },
-    en: {
-      title: "Cellular coverage (all operators)", loading: "Checking…", loadErr: "Coverage data did not load. Check your connection.",
-      down: "Down", up: "Up", lat: "Latency", tests: "{n} tests", test1: "1 test", few: "Few measurements – rough estimate",
-      nearOnly: "No measurements in this tile. Around it (up to ~1 km):",
-      none: "No measurements nearby. There may be no coverage, or it simply wasn't tested.",
-      noData: "No coverage data on the map yet.",
-      caveat: "Average of Speedtest runs from phones, all operators combined, in a ~600 m tile. Measured at ground level; coverage at flight height can differ.",
-      period: "Measurement period: {a} to {b}.", src: "Source: Speedtest® by Ookla® (CC BY-NC-SA 4.0).",
-      about: "About this data", moc: "Ministry of Communications map – by operator", mocCity: "\"{c}\" will be copied. Paste it in the map's search.",
-      mocNoCity: "The map opens on the whole country. Search for the place there.", copied: "\"{c}\" copied – paste it in the search",
+    en: { short: "Cellular coverage", noMeas: "No measurements", loading: "Checking…", loadErr: "Not loaded",
+      noData: "No data",
       layer: "Cellular coverage (download speed)", zoomHint: "zoom {z}+", legend: "Mbps",
       banTitle: "Cellular links for UAS operation are prohibited",
       banBody: "Per NOTAM {id}, across the whole FIR, valid until {to}. Coverage here is for the pilot's and crew's phones on the ground (coordination, emergency calls), not for controlling the UAS or its data link."
@@ -155,39 +139,24 @@
   }
 
   /* ---------- HTML ---------- */
-  const fmtDate = (s, lang) => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString(lang === "he" ? "he-IL" : "en-GB"); };
-  function stats(r, o, few) {
-    const L = o.lang, st = step(r[2]);
-    return `<div class="cell-q"><b class="cell-chip" style="--cc:${st.c}">${o.esc(st[L] || st.he)}</b>
-      <span class="cell-n">${o.esc(r[5] === 1 ? t(L, "test1") : t(L, "tests").replace("{n}", r[5].toLocaleString()))}</span></div>
-      <div class="cell-s"><span>↓ ${o.esc(t(L, "down"))} <b>${r[2]}</b> Mbps</span><span>↑ ${o.esc(t(L, "up"))} <b>${r[3]}</b> Mbps</span><span>${o.esc(t(L, "lat"))} <b>${r[4]}</b> ms</span></div>
-      ${few ? `<p class="fine cell-few">${o.esc(t(L, "few"))}</p>` : ""}`;
-  }
-  function mocHtml(o) {
-    const L = o.lang;
-    return `<a class="btn wide cell-moc" href="${CFG.mocUrl}" target="_blank" rel="noopener" data-act="cellMoc" data-city="${o.esc(o.city || "")}">
-      <span>📶 ${o.esc(t(L, "moc"))} ↗</span><small>${o.esc(o.city ? t(L, "mocCity").replace("{c}", o.city) : t(L, "mocNoCity"))}</small></a>`;
-  }
   // active NOTAMs that ban cellular links for UAS – app.js finds them (o.bans)
   function bansHtml(o) {
     if (!o.bans || !o.bans.length) return "";
     const L = o.lang;
     return o.bans.map(b => `<div class="ppl ppl-in cell-ban"><b>⚠ ${o.esc(t(L, "banTitle"))}</b><p>${o.esc(t(L, "banBody").replace("{id}", b.id).replace("{to}", b.to ? (o.fmtTime ? o.fmtTime(b.to) : b.to) : "—"))}</p></div>`).join("");
   }
+  /* 1.17 – בחלון הנקודה: שורה אחת עם צבע, בלי מספרים (לבקשת הבעלים) */
   function boxHtml(res, o) {
     const L = o.lang;
-    let h = `<h3>${o.esc(t(L, "title"))}</h3>` + bansHtml(o);
-    if (!res) return h + `<p class="muted">${o.esc(t(L, "loading"))}</p>` + mocHtml(o);
-    if (res.error) return h + `<p class="muted">${o.esc(t(L, res.noIndex ? "noData" : "loadErr"))}</p>` + mocHtml(o);
-    if (res.tile && res.tile[5] >= CFG.fewTests) h += stats(res.tile, o, false);
-    else if (res.tile) h += stats(res.near || res.tile, o, true);
-    else if (res.near) h += `<p class="cell-nb">${o.esc(t(L, "nearOnly"))}</p>` + stats(res.near, o, res.near[5] < CFG.fewTests);
-    else h += `<p class="muted">${o.esc(t(L, "none"))}</p>`;
-    const ix = res.idx || {};
-    const per = ix.from && ix.to ? " " + t(L, "period").replace("{a}", fmtDate(ix.from, L)).replace("{b}", fmtDate(ix.to, L)) : "";
-    h += mocHtml(o);
-    h += `<details class="finfo"><summary>ⓘ ${o.esc(t(L, "about"))}</summary><p class="fine">${o.esc(t(L, "caveat") + per + " " + t(L, "src"))}</p></details>`;
-    return h;
+    let chip;
+    if (!res) chip = `<span class="muted">${o.esc(t(L, "loading"))}</span>`;
+    else if (res.error) chip = `<span class="muted">${o.esc(t(L, res.noIndex ? "noData" : "loadErr"))}</span>`;
+    else {
+      const r = res.tile && res.tile[5] >= CFG.fewTests ? res.tile : (res.near || res.tile);
+      if (!r) chip = `<span class="muted">${o.esc(t(L, "noMeas"))}</span>`;
+      else { const st = step(r[2]); chip = `<b class="cell-chip" style="--cc:${st.c}">${o.esc(st[L] || st.he)}</b>`; }
+    }
+    return `<div class="cell-line"><span>📶 ${o.esc(t(L, "short"))}</span>${chip}</div>`;
   }
   function legendHtml(lang) {
     let prev = 0;
