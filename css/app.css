@@ -519,3 +519,21 @@ body.measuring .base-tools{bottom:calc(var(--mbar-h,120px) + 24px + var(--safe-b
 .wc-dsrc{font-weight:400;color:var(--muted);font-size:11.5px}
 .wc-dnotes{margin:6px 0 4px;padding-inline-start:18px;font-size:12.5px;line-height:1.5;color:#5b4300}
 p.wc-dsrc{margin:0 0 8px}
+
+/* 1.17 – cellular coverage (js/cell.js) */
+.x-cell{width:14px!important;height:12px!important;border-radius:2px!important;background:linear-gradient(90deg,#c62828,#f9a825,#43a047)!important}
+.cell-leg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11.5px;margin:2px 4px 4px;direction:ltr;justify-content:flex-end}
+.cell-leg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cell-leg i{width:12px;height:10px;border-radius:2px;opacity:.8}
+.cell-leg em{font-style:normal;color:#666}
+.cell-q{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.cell-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;color:#fff;background:var(--cc)}
+.cell-n{font-size:12px;color:#666}
+.cell-s{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.cell-s span{white-space:nowrap}
+.cell-s b{direction:ltr;unicode-bidi:isolate}
+.cell-nb{font-size:13px;margin:2px 0 4px}
+.cell-few{margin:4px 0 0;color:#8a5a00}
+a.btn.cell-moc{height:auto;min-height:48px;padding:8px 14px;color:var(--ink);justify-content:center;font-size:14.5px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;margin:8px 0 2px;text-align:start}
+.cell-moc span{font-weight:600}
+.cell-moc small{font-size:12px;color:#555;font-weight:400}

@@ -30,7 +30,7 @@
     checkMarker: null, myMarker: null, myAcc: null, myPos: null,
     wxUnit: store.get("wxUnit", "kn"), wxOpenAt: null,  // weather panel: speed unit, point it is open for
     /* 1.8 */
-    xl: Object.assign({ obs: true, built: true, crowd: true, traffic: true }, store.get("xl", {})),   // extra layers on/off
+    xl: Object.assign({ obs: true, built: true, crowd: true, traffic: true, cell: false }, store.get("xl", {})),   // extra layers on/off
     wcOpenAt: null,          // point the "who do I call" panel is open for
     pt: null                 // async extras of the open point: { lat, lon, elev, osm, here, near }
   };
@@ -343,6 +343,7 @@
     }
     if (X.osm) html += `<div id="pplBox" class="xbox">${Osm.peopleHtml(null, xo())}</div><div id="obsBox" class="xbox">${Osm.obstaclesHtml(null, xo())}</div>`;
     if (X.traffic) html += `<div id="tfcBox" class="xbox">${Traffic.nearHtml(lat, lon, xo())}</div>`;
+    if (X.cell) html += `<div id="cellBox" class="xbox">${Cell.boxHtml(null, cellO(lat, lon))}</div>`;
     html += generalNoticesHtml();
     html += vlosHtml();
     html += `<p class="disclaimer">${esc(T("disclaimer"))}</p>`;
@@ -406,20 +407,21 @@
     osm: !!(CFG.features.osm && window.Osm),
     traffic: !!(CFG.features.traffic && window.Traffic),
     whoCall: !!(CFG.features.whoCall && window.WhoCall),
-    measure: !!(CFG.features.measure && window.Measure)    // 1.14
+    measure: !!(CFG.features.measure && window.Measure),   // 1.14
+    cell: !!(CFG.features.cell && window.Cell)             // 1.17
   };
   // 1.14 – בזמן מדידה נגיעה במפה/באזור/בנעץ מוסיפה נקודת מדידה במקום לפתוח בדיקת נקודה
   const msTap = ll => X.measure && Measure.isActive() && Measure.tap(ll);
   const xo = () => ({ lang: state.lang, esc, L_, layers: CFG.layers, altM: state.altM });
   const samePt = (a, lat, lon) => !!(a && Math.abs(a[0] - lat) < 1e-6 && Math.abs(a[1] - lon) < 1e-6);
 
-  function nearestCity(lat, lon) {
-    let best = null, bd = 6000;
+  function nearestCity(lat, lon, maxM, he) {
+    let best = null, bd = maxM || 6000;
     ((state.basemap && state.basemap.cities) || []).concat((CFG.features.psPlaces !== false && state.basemap && state.basemap.places) || []).forEach(c => {
       const d = Geo.distanceM(lat, lon, c.c[1], c.c[0]);
       if (d < bd) { bd = d; best = c; }
     });
-    return best ? (state.lang === "he" ? best.he : best.en) : "";
+    return best ? (he || state.lang === "he" ? best.he : best.en) : "";
   }
   function whoCallResult(here, near) {
     return WhoCall.build(here, near, { layerKey, timeStatus, severity: k => (CFG.layers[k] || {}).severity || 0 });
@@ -479,14 +481,26 @@
   function loadPointExtras(lat, lon, here, near, verdict) {
     const seq = ++ptSeq;
     const keep = state.pt && samePt([state.pt.lat, state.pt.lon], lat, lon) ? state.pt : {};
-    state.pt = { lat, lon, here, near, verdict, elev: keep.elev ?? null, osm: keep.osm ?? null };
+    state.pt = { lat, lon, here, near, verdict, elev: keep.elev ?? null, osm: keep.osm ?? null, cell: keep.cell ?? null };
     drawPointExtras();
     const live = () => seq === ptSeq && sheetKind === "point";
     if (X.terrain) Terrain.get(lat, lon).then(e => { if (!live()) return; state.pt.elev = e; state.pt.elevErr = false; drawPointExtras(); })
       .catch(e => { console.warn(e); if (!live()) return; state.pt.elevErr = true; drawPointExtras(); });
     if (X.osm) Osm.at(lat, lon).then(r => { if (!live()) return; state.pt.osm = r; drawPointExtras(); })
       .catch(e => { console.warn(e); if (!live()) return; state.pt.osm = { error: true }; drawPointExtras(); });
+    if (X.cell) Cell.at(lat, lon).then(r => { if (!live()) return; state.pt.cell = r; drawPointExtras(); })
+      .catch(e => { console.warn(e); if (!live()) return; state.pt.cell = { error: true, noIndex: / 404$/.test(e.message) }; drawPointExtras(); });
   }
+  // 1.17 – the Ministry of Communications map can't open at a point; we copy the nearest place name for its search box
+  // active NOTAMs that ban cellular links for UAS (e.g. C2250/26) – shown on top of the coverage data
+  function cellBans() {
+    const t = nowT();
+    return state.unlocated.concat(state.features.map(f => f.properties.notam ? Object.assign({ id: f.properties.notam.id || f.properties.id, raw: f.properties.notam.raw, valid: f.properties.valid }, f.properties.notam) : null).filter(Boolean))
+      .filter(n => n.raw && /CELLULAR|\bSIM\b/i.test(n.raw) && /UAS|DRONE|RPA/i.test(n.raw))
+      .filter(n => (!n.valid || !n.valid.to || new Date(n.valid.to) >= t) && (!n.valid || !n.valid.from || new Date(n.valid.from) <= t))
+      .map(n => ({ id: n.id, to: n.valid && n.valid.to, he: n.summary && n.summary.he }));
+  }
+  const cellO = (lat, lon) => Object.assign(xo(), { city: nearestCity(lat, lon, 15000, true), bans: cellBans(), fmtTime });
   function drawPointExtras() {
     const pt = state.pt; if (!pt || sheetKind !== "point") return;
     const o = xo();
@@ -530,6 +544,7 @@
       }
     }
     const tf = $("#tfcBox"); if (tf && X.traffic) tf.innerHTML = Traffic.nearHtml(pt.lat, pt.lon, o);
+    const cb = $("#cellBox"); if (cb && X.cell) { const op = !!(cb.querySelector("details.finfo") || {}).open; cb.innerHTML = Cell.boxHtml(pt.cell, cellO(pt.lat, pt.lon)); const d = cb.querySelector("details.finfo"); if (d) d.open = op; }
     drawWhoCall();   // the brief includes the ground elevation once it is known
   }
   // low-level traffic – first row of the Layers panel
@@ -542,7 +557,7 @@
       <p class="fine">${esc(he ? "רק מי שמשדר ADS-B, בעיכוב של דקה עד שתיים." : "ADS-B only, delayed by one to two minutes.")}</p></div>`;
   }
   function extraLayersHtml() {
-    if (!X.osm) return "";
+    if (!X.osm && !X.cell) return "";
     const he = state.lang === "he";
     const z = k => Osm.t(state.lang, "zoomHint").replace("{z}", Osm.cfg.minZoom[k]);
     const row = (k, sw, label, hint) => `<label class="lrow"><input type="checkbox" data-xl="${k}" ${state.xl[k] ? "checked" : ""}>
@@ -551,11 +566,18 @@
     if (X.osm) h += row("obs", "x-obs", he ? "מכשולים: קווי מתח, אנטנות, טורבינות" : "Obstacles: power lines, masts, turbines", z("lines"))
       + row("built", "x-built", he ? "שטח בנוי" : "Built-up area", z("built"))
       + row("crowd", "x-crowd", he ? "ריכוזי קהל: בתי ספר, קניונים, אצטדיונים…" : "Crowd places: schools, malls, stadiums…", z("crowd"));
-    return h + `</div><p class="fine">${he ? "מכשולים, שטח בנוי וריכוזי קהל מבוססים על OpenStreetMap ואינם מלאים." : "Obstacles, built-up areas and crowd places come from OpenStreetMap and are incomplete."}</p>`;
+    h += `</div>`;
+    if (X.osm) h += `<p class="fine">${he ? "מכשולים, שטח בנוי וריכוזי קהל מבוססים על OpenStreetMap ואינם מלאים." : "Obstacles, built-up areas and crowd places come from OpenStreetMap and are incomplete."}</p>`;
+    if (X.cell) h += Cell.bansHtml(Object.assign(xo(), { bans: cellBans(), fmtTime })) + `<div class="lrows">` + row("cell", "x-cell", Cell.t(state.lang, "layer"), Cell.t(state.lang, "zoomHint").replace("{z}", Cell.cfg.minZoom))
+      .replace("</span><small>", ` <em class="newtag">${he ? "חדש" : "new"}</em></span><small>`) + `</div>${Cell.legendHtml(state.lang)}
+      <p class="fine">${he ? "ממוצע בדיקות Speedtest מטלפונים, כל המפעילים יחד, בגובה הקרקע (Ookla). פירוט לפי מפעיל – בחלון של כל נקודה." : "Average of phone Speedtest runs, all operators, at ground level (Ookla). Per-operator detail – in each point's panel."}</p>`;
+    return h;
   }
   function setExtraLayer(k, v) {
     state.xl[k] = v; store.set("xl", state.xl);
-    if (k === "traffic") { if (X.traffic) { Traffic.set(v); if ($("#tfcLive")) $("#tfcLive").innerHTML = tfcLiveHtml(); } } else if (X.osm) Osm.set(k, v);
+    if (k === "traffic") { if (X.traffic) { Traffic.set(v); if ($("#tfcLive")) $("#tfcLive").innerHTML = tfcLiveHtml(); } }
+    else if (k === "cell") { if (X.cell) Cell.set(v); }
+    else if (X.osm) Osm.set(k, v);
     Track("layer-toggle", { layer: "x-" + k, on: v });
   }
   // traffic status inside the layers panel (replaces the floating pill)
@@ -723,6 +745,11 @@
       else { state.watch = state.watch.filter(w => !(Math.abs(w.lat - lat) < 1e-4 && Math.abs(w.lon - lon) < 1e-4)); store.set("watch", state.watch); drawWatch(); updatePlacesDot(); } rerender = true; openPoint(lat, lon); rerender = false;
     }
     if (act === "wx") toggleWeather(b);
+    if (act === "cellMoc") {   // 1.17 – the link opens in a new tab; copy the place name for the ministry map's search box
+      const c = b.dataset.city;
+      if (c) { try { navigator.clipboard.writeText(c).then(() => toast(Cell.t(state.lang, "copied").replace("{c}", c))).catch(() => {}); } catch (x) {} }
+      Track("cell-moc", { city: !!c });
+    }
     if (act === "wc") toggleWhoCall(b);
     if (act === "wcCopy" || act === "wcShare") {
       const txt = ($("#wcBrief") || {}).textContent || "";
@@ -1371,6 +1398,7 @@
     }
   }
   if (X.osm) Osm.init(map, { on: { obs: state.xl.obs, built: state.xl.built, crowd: state.xl.crowd } });
+  if (X.cell) Cell.init(map, { on: state.xl.cell });   // 1.17
   if (X.traffic) {
     Traffic.init(map, {
       lang: () => state.lang, on: state.xl.traffic, pill: null,

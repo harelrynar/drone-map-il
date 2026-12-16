@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.16.1",
+  version: "1.17",
 
   map: {
     center: [31.45, 34.95],
@@ -48,7 +48,8 @@ window.APP_CONFIG = {
     satellite: true,         // 1.13: מתג מפה / תצ"א (Esri World Imagery)
     tapClose: true,          // 1.13.2: נגיעה במפה כשחלון פתוח – רק סוגרת אותו
     measure: true,           // 1.14: מדידת מרחק – כפתור סרגל ליד מפה/תצ"א (js/measure.js)
-    appUpdate: true          // 1.15: באנר "גרסה חדשה זמינה – עדכן עכשיו" + "עודכן לגרסה X – מה חדש" (js/appupdate.js)
+    appUpdate: true,         // 1.15: באנר "גרסה חדשה זמינה – עדכן עכשיו" + "עודכן לגרסה X – מה חדש" (js/appupdate.js)
+    cell: true               // 1.17: קליטה סלולרית – שכבה (Ookla Open Data) + קישור למפת משרד התקשורת בחלון הנקודה (js/cell.js)
   },
 
   /* 1.13 – תצ"א. Esri World Imagery. מ-1.16.1: דרך שירות ה-basemap הרשמי עם מפתח API (חשבון ArcGIS
@@ -94,6 +95,16 @@ window.APP_CONFIG = {
     staleSec: 240
   },
 
+  /* 1.17 – קליטה סלולרית: Ookla Open Data (CC BY-NC-SA 4.0 – שימוש לא מסחרי בלבד), משבצות של כ-600 מ',
+   * ממוצע שני הרבעונים האחרונים, כל המפעילים יחד. נבנה ב-pipeline/cell_build.py (GitHub Actions: cell-layer,
+   * פעם בחודש). מפת משרד התקשורת לא נפתחת על נקודה (נבדק 16.12.2026), ולכן מעתיקים את שם היישוב הקרוב. */
+  cell: {
+    base: "data/cell/",
+    minZoom: 9,              // מתחת לזה השכבה לא מוצגת (יותר מדי קבצים לטלפון)
+    opacity: 0.55,
+    mocUrl: "https://israelmoc.cellmaps.com/?page=Map"
+  },
+
   /* מזג אוויר – Open-Meteo (ללא מפתח, נשלף מהדפדפן בזמן הלחיצה).
    * Weather – Open-Meteo, no key; fetched from the browser on demand. */
   weather: {
@@ -137,7 +148,9 @@ window.APP_CONFIG = {
       { he: "גובה קרקע – Open-Meteo Elevation (Copernicus DEM)", url: "https://open-meteo.com/en/docs/elevation-api" },
       { he: "מכשולים, שטח בנוי וריכוזי קהל – © OpenStreetMap contributors (ODbL)", url: "https://www.openstreetmap.org/copyright" },
       { he: "תנועה אווירית – ADS-B קהילתי: adsb.fi", url: "https://adsb.fi" },
-      { he: "יישובים ביהודה ושומרון ובעזה (חיפוש) – GeoNames (CC BY 4.0)", url: "https://www.geonames.org/" }
+      { he: "יישובים ביהודה ושומרון ובעזה (חיפוש) – GeoNames (CC BY 4.0)", url: "https://www.geonames.org/" },
+      { he: "קליטה סלולרית – Speedtest® by Ookla® Global Mobile Network Performance Maps (CC BY-NC-SA 4.0)", url: "https://github.com/teamookla/ookla-open-data" },
+      { he: "קליטה לפי מפעיל – מפת הקליטה של משרד התקשורת", url: "https://israelmoc.cellmaps.com/?page=Map" }
     ]
   }
 };
