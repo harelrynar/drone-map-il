@@ -94,10 +94,3 @@ compares them with the live `data/zones.json`. Result goes ONLY to the owner (fi
 6. Final message (Hebrew): if new gaps – one line per gap (layer, id, name, what differs) + "נפתרו" list if any + whether the CAAI files changed;
    recommend whether the map needs a fix (e.g. run section C). If none: "אין פערים חדשים מול DronesIL".
    To accept a gap permanently nothing is needed – each gap is reported once (state keeps it). Delete its key from the state file to re-alert.
-
-## קליטה סלולרית (1.17) – data/cell/
-- נבנה ע"י ה-workflow `cell-layer` (GitHub Actions), ב-9 בכל חודש ב-02:41 UTC, או ידנית (Run workflow). הסקריפט: `pipeline/cell_build.py`.
-- מקור: Ookla Open Data (Speedtest® by Ookla® Global Mobile Network Performance Maps), CC BY-NC-SA 4.0 – שימוש לא מסחרי בלבד, עם ייחוס.
-- שני הרבעונים האחרונים שפורסמו, משבצות z16 (~600 מ'), ממוצע משוקלל לפי מספר הבדיקות. קובץ לכל משבצת z10 ב-`data/cell/t/`.
-- לא מפרסם אם יש פחות מ-3,000 משבצות או ירידה של יותר מ-30%.
-- כש-Ookla מפרסמת רבעון חדש (כמה שבועות אחרי סוף הרבעון), ההרצה החודשית הבאה תכניס אותו.

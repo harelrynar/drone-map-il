@@ -1,12 +1,6 @@
 {
  "appChangelog": [
   {
-   "version": "1.17",
-   "date": "2026-12-16",
-   "he": "שכבה חדשה: קליטה סלולרית. בשכבות אפשר להדליק מפת מהירות גלישה בטלפון (כל המפעילים, לפי בדיקות Speedtest של Ookla), ובתחתית החלון של כל נקודה מופיעה רמת הקליטה בצבע.",
-   "en": "New layer: cellular coverage. Turn on a map of mobile download speed in Layers (all operators, from Ookla Speedtest data), and the bottom of each point's panel shows the coverage level in colour."
-  },
-  {
    "version": "1.16.1",
    "date": "2026-12-09",
    "he": "תמונות הלוויין (תצ\"א) נטענות עכשיו דרך השירות הרשמי של Esri. כשאין הגבלות בנקודה כתוב \"לא נמצאו הגבלות במפה הזו\", עם תזכורת לבדוק בפמ\"ת ובנוטאם, ובהערה מופיע \"אתר עצמאי\".",
