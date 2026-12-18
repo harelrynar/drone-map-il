@@ -12,7 +12,7 @@ window.__nj = {done: false, err: null, total: 0, items: []};
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const btn = t => [...document.querySelectorAll('button,input[type=button],input[type=submit]')]
     .find(x => (x.innerText || x.value || '').trim() === t);
-  if (!/\/Notams/i.test(location.pathname)) {
+  if (!/\/Notams/i.test(location.pathname + location.hash)) {   // the site's route is in the hash (#/Notams) – search 2 runs on that page
     const b = btn('Notams'); if (!b) throw new Error('no Notams button (page: ' + location.href + ')');
     b.click(); await sleep(5000);
   }
