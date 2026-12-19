@@ -1,6 +1,12 @@
 {
  "appChangelog": [
   {
+   "version": "1.18",
+   "date": "2026-12-19",
+   "he": "בפתיחת המפה מופיעה הודעה קצרה: מתי עודכנו הנוטאם והפמ\"ת וכמה שינויים היו מאז הביקור הקודם. ההודעה נעלמת לבד אחרי כמה שניות, ונגיעה בה פותחת את הפירוט. אם הנוטאם לא עודכן יותר מיממה, ההודעה כתומה ונשארת עד שסוגרים אותה.",
+   "en": "A short note now appears when the map opens: when the NOTAMs and AIP were last updated and how many changes there were since your last visit. It disappears after a few seconds; tap it for details. If the NOTAMs are more than a day old, the note turns orange and stays until you close it."
+  },
+  {
    "version": "1.16.1",
    "date": "2026-12-09",
    "he": "תמונות הלוויין (תצ\"א) נטענות עכשיו דרך השירות הרשמי של Esri. כשאין הגבלות בנקודה כתוב \"לא נמצאו הגבלות במפה הזו\", עם תזכורת לבדוק בפמ\"ת ובנוטאם, ובהערה מופיע \"אתר עצמאי\".",

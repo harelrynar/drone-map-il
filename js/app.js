@@ -1043,27 +1043,60 @@
         Geo.distanceM(w.lat, w.lon, ...Geo.featureCenter(f)) < 10000);
     });
   }
+  /* 1.18 – הודעה קצרה בפתיחה: "נוטאם נכון ל… · פמ"ת נכון ל… · X שינויים · לפירוט ›".
+     נעלמת לבד אחרי TOAST_MS (לא בזמן נגיעה/ריחוף). אם הנוטאם לא נבדק יותר מ-STALE_H שעות –
+     ההודעה כתומה ונשארת עד שסוגרים. שינויים ליד "המקומות שלי" מסומנים בנקודה על הכפתור (updatePlacesDot). */
+  const TOAST_MS = 6000, STALE_H = 24;
+  let bTimer = null, bLeft = 0, bStart = 0;
+  function bHide() {
+    clearTimeout(bTimer); bTimer = null;
+    const el = $("#banner"); el.classList.add("out");
+    setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, 250);
+  }
+  function bArm(ms) { clearTimeout(bTimer); bLeft = ms; bStart = Date.now(); bTimer = setTimeout(bExpire, ms); }
+  // כשבאנר "גרסה חדשה / המפה עודכנה" מוצג, CSS מסתיר את #banner – אז לא מעלימים, אלא סופרים מחדש אחרי שהוא נסגר
+  function bExpire() {
+    bTimer = null;
+    const au = $("#appUpd");
+    if (!au || au.hidden) return bHide();
+    const mo = new MutationObserver(() => { if (au.hidden) { mo.disconnect(); if (!$("#banner").hidden) bArm(TOAST_MS); } });
+    mo.observe(au, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  function bPause() { if (!bTimer) return; clearTimeout(bTimer); bTimer = null; bLeft = Math.max(1500, bLeft - (Date.now() - bStart)); }
+  function bResume() { if (bTimer || !bLeft || $("#banner").hidden || $("#banner").classList.contains("stale")) return; bArm(bLeft); }
   function renderBanner() {
     const m = state.meta; if (!m || !CFG.features.updateBanner) return;
-    const fresh = changesSince(state.lastSeen);
+    const first = !state.lastSeen;
+    if (state.prevSeen === undefined) state.prevSeen = state.lastSeen;   // לכל הביקור הנוכחי: מה חדש מאז הביקור הקודם
+    const fresh = first ? [] : changesSince(state.prevSeen);
     state.newIds = new Set(fresh.map(c => c.id));
     $("#newsBadge").hidden = !fresh.length; $("#newsBadge").textContent = fresh.length;
-    const latest = [m.notam && m.notam.updatedAt, m.aip && m.aip.updatedAt].filter(Boolean).sort().pop();
-    if (!state.lastSeen) { state.lastSeen = latest || new Date().toISOString(); store.set("lastSeen", state.lastSeen); return; }
-    if (!fresh.length) { $("#banner").hidden = true; return; }
-    const hits = watchHits(fresh);
-    const srcs = [...new Set(fresh.map(c => c.source))].map(s => s === "aip" ? `${T("aipUpdated")} ${fmtTime(m.aip.updatedAt)}` : `${T("notamUpdated")} ${fmtTime(m.notam.updatedAt)}`);
-    $("#banner").innerHTML = `
-      <div class="b-main"><b>● ${esc(T("newUpdate"))}</b> · ${esc(srcs.join(" · "))} · ${fresh.length} ${esc(T("changes"))} ${esc(T("since"))}
-      ${hits.length ? `<div class="b-watch">★ ${esc(T("watchAlert"))}: ${hits.map(h => esc(L_(h.text))).join("; ")}</div>` : ""}</div>
-      <div class="b-acts"><button class="btn small" id="bShow">${esc(T("showChanges"))}</button><button class="btn small ghost" id="bDismiss">${esc(T("dismiss"))}</button></div>`;
-    $("#banner").hidden = false;
-    $("#bShow").onclick = openNews;
-    $("#bDismiss").onclick = markSeen;
-  }
-  function markSeen() {
+    // הביקור הבא ישווה לעכשיו – לא צריך ללחוץ "הבנתי"
     state.lastSeen = new Date().toISOString(); store.set("lastSeen", state.lastSeen);
-    $("#banner").hidden = true; state.newIds = new Set(); $("#newsBadge").hidden = true; drawZones();
+    const nd = lastCheck(m.notam), ad = lastCheck(m.aip);
+    const stale = !nd || isNaN(nd) || Date.now() - nd.getTime() > STALE_H * 3600e3;
+    const when = d => d && !isNaN(d) ? fmtRel(d) : "—";
+    const hits = watchHits(fresh);
+    const sub = stale ? T("notamStaleSub")
+      : first ? "" : fresh.length ? `${fresh.length} ${T("changes")} ${T("since")}` : T("noNewChanges");
+    const el = $("#banner");
+    el.className = "banner btoast" + (stale ? " stale" : "");
+    el.setAttribute("role", stale ? "alert" : "status");
+    el.innerHTML = `
+      <button class="bt-main" id="bShow" type="button">
+        <span class="bt-l1">${stale ? "⚠ " + esc(T("notamStale")) + " " + (nd && !isNaN(nd) ? fmtTime(nd.toISOString()) : "—")
+          : `${esc(T("notamShort"))} ${esc(when(nd))} · ${esc(T("aipShort"))} ${esc(when(ad))}`}</span>
+        ${sub ? `<span class="bt-l2">${esc(sub)}</span>` : ""}
+        ${hits.length ? `<span class="bt-l2 bt-watch">★ ${esc(T("watchAlert"))}</span>` : ""}
+        <span class="bt-more">${esc(T("details"))} ›</span>
+      </button>
+      <button class="bt-x" id="bDismiss" type="button" aria-label="${esc(T("close"))}">✕</button>`;
+    el.hidden = false;
+    $("#bShow").onclick = () => { bHide(); openNews(); Track("banner-open", { stale, n: fresh.length }); };
+    $("#bDismiss").onclick = () => { bHide(); Track("banner-close", { stale }); };
+    el.onpointerenter = bPause; el.onpointerdown = bPause;
+    el.onpointerleave = bResume; el.onpointerup = () => setTimeout(bResume, 1500);
+    if (stale) { clearTimeout(bTimer); bTimer = null; bLeft = 0; } else bArm(TOAST_MS);
   }
   // one "last updated / last checked" box for the What's-new sheet (src = meta.aip | meta.notam)
   function updBox(src, key) {
@@ -1076,7 +1109,7 @@
   function openNews() {
     const m = state.meta || {};
     const all = (m.changes || []).slice().sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 60);
-    const fresh = new Set(changesSince(state.lastSeen).map(c => c));
+    const fresh = new Set(changesSince(state.prevSeen).map(c => c));
     const kindLbl = k => T(k) || k;
     let html = `<h2>${esc(T("whatsNew"))}</h2>
       <div class="upd">
@@ -1091,6 +1124,7 @@
         <div>${c.kind !== "removed" && state.features.some(f => f.properties.id === c.id) ? `<button class="linkish" data-act="focus" data-id="${esc(c.id)}">${esc(L_(c.text))}</button>` : esc(L_(c.text))}</div>
       </li>`).join("") + "</ul>" : `<p class="muted">${esc(T("noChanges"))}</p>`;
     openSheet(html, "news");
+    $("#newsBadge").hidden = true;   // 1.18 – נצפה; ההדגשה ברשימה ובמפה נשארת עד סוף הביקור
   }
 
   function crosscheckHtml() {

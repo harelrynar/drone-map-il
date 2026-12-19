@@ -3,7 +3,7 @@
  * App configuration – add layers, colors and feature flags here.
  * ========================================================= */
 window.APP_CONFIG = {
-  version: "1.16.1",
+  version: "1.18",
 
   map: {
     center: [31.45, 34.95],
@@ -32,7 +32,7 @@ window.APP_CONFIG = {
     altitudeFilter: true,
     dateFilter: true,
     languages: ["he", "en"],
-    updateBanner: true,
+    updateBanner: true,      // 1.18: הודעה קצרה "נוטאם נכון ל… · לפירוט ›" שנעלמת לבד; כתומה וקבועה אם הנוטאם ישן מ-24 ש'
     watchPoints: true,       // נקודות מעקב והתראות על שינויים לידן
     places: true,            // 1.12: "המקומות שלי" – כפתור ★ במפה, שמות, מצב נוכחי ומה השתנה מאז הפעם הקודמת
     psPlaces: true,          // 1.13.3: יישובים פלסטיניים (בית לחם, רמאללה, ג'נין…) בחיפוש וב"יישוב הקרוב" – GeoNames
