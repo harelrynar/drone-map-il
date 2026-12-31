@@ -1046,7 +1046,7 @@
   /* 1.18 – הודעה קצרה בפתיחה: "נוטאם נכון ל… · פמ"ת נכון ל… · X שינויים · לפירוט ›".
      נעלמת לבד אחרי TOAST_MS (לא בזמן נגיעה/ריחוף). אם הנוטאם לא נבדק יותר מ-STALE_H שעות –
      ההודעה כתומה ונשארת עד שסוגרים. שינויים ליד "המקומות שלי" מסומנים בנקודה על הכפתור (updatePlacesDot). */
-  const TOAST_MS = 6000, STALE_H = 24;
+  const TOAST_MS = 6000, STALE_H = 48;
   let bTimer = null, bLeft = 0, bStart = 0;
   function bHide() {
     clearTimeout(bTimer); bTimer = null;
